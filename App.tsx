@@ -123,7 +123,10 @@ export function App() {
                   </li>
                 ))}
             </ul>
-            <button type="button" className="copy" onClick={copy}>Copier la liste</button>
+            <div className="actions">
+              <button type="button" className="copy" onClick={copy}>Copier la liste</button>
+              <button type="button" className="print" onClick={() => window.print()}>Imprimer</button>
+            </div>
           </>
         )}
         <p className="status" role="status">{status}</p>

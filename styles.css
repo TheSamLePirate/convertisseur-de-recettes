@@ -39,11 +39,23 @@ li.title { font: italic 600 1.15rem var(--serif); padding-top: 1.25rem; }
 li.free { color: var(--soft); }
 .empty { color: var(--soft); margin-bottom: 0; }
 .warning { color: var(--accent); }
-.copy { margin-top: 1.1rem; width: 100%; padding: .75rem; border: 0; background: var(--accent); color: var(--card); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.actions button { flex: 1; padding: .75rem; border: 1px solid var(--accent); font-weight: 600; }
+.copy { background: var(--accent); color: var(--card); }
+.print { background: none; color: var(--accent); }
 .status { margin: .5rem 0 0; color: var(--soft); text-align: center; }
 .status:empty { margin: 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 52rem) {
   main { max-width: 62rem; grid-template-columns: 1fr 1fr; gap: 2.5rem; padding-top: 3rem; }
   header { grid-column: 1 / -1; }
+}
+/* Sur papier : la liste seule, en noir sur blanc. */
+@media print {
+  :root { color-scheme: light; --paper: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #ccc; --accent: #000; }
+  main { display: block; max-width: none; padding: 0; }
+  header, .source, .actions, .status, .warning { display: none; }
+  .card { border: 0; padding: 0; }
+  li { break-inside: avoid; }
+  li.title { break-after: avoid; }
 }
